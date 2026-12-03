@@ -175,3 +175,279 @@
                         <button onclick="lookupTicket()" class="btn-cosmic text-black font-bold px-5 py-3 rounded-xl text-sm whitespace-nowrap">Track</button>
                     </div>
                 </div>
+                                        <div>
+                            <label class="block text-xs text-gray-400 uppercase tracking-wider mb-2">Select Fimo Tech Division</label>
+                            <select id="inq-division" class="w-full bg-black/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                                <option value="Smart Home Appliances (Washing Machines & More)">Smart Home Appliances (Washing Machines &amp; More)</option>
+                                <option value="Transportation Tech (Tunnel Boring & High-Speed Train)">Transportation Tech (Tunnel Boring &amp; High-Speed Train)</option>
+                                <option value="Fimo Smartphones & Hardware">Fimo Smartphones &amp; Hardware</option>
+                                <option value="Digital Flyers & Brand Design">Digital Flyers &amp; Brand Design</option>
+                                <option value="AI Video Production">AI Video Production</option>
+                                <option value="Tech Tutorials & Academy Enrollment">Tech Tutorials &amp; Academy Enrollment</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-xs text-gray-400 uppercase tracking-wider mb-2">Project or Order Details</label><textarea id="inq-message" rows="4" required placeholder="Tell us what you need..." class="w-full bg-black/70 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea></div>
+                        <button type="submit" class="w-full btn-cosmic text-black font-bold py-4 rounded-xl">Submit Request &amp; Generate Ticket <i class="fa-solid fa-paper-plane ml-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 bg-black/90 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center"><i class="fa-solid fa-atom text-black text-sm"></i></div>
+                <span class="font-orbitron font-bold text-white">FIMO TECH LIMITED</span>
+            </div>
+            <p class="text-xs text-gray-500 text-center">&copy; 2026 Fimo Tech Limited. Appliances • Subterranean Transit • Smartphones • Digital Flyers • AI Videos • Tutorials.</p>
+            <div class="flex gap-4 text-gray-400">
+                <a href="#divisions" class="hover:text-cyan-400 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#divisions" class="hover:text-cyan-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#divisions" class="hover:text-cyan-400 transition"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#060811] border-l border-white/15 p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-white/10"><h3 class="font-orbitron font-bold text-lg">Your Fimo Cart</h3><button onclick="toggleCart()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+                <div id="cart-items" class="py-6 space-y-4 max-h-[60vh] overflow-y-auto"></div>
+            </div>
+            <div class="border-t border-white/10 pt-4 space-y-4">
+                <div class="flex justify-between text-base font-bold"><span class="text-gray-400">Estimated Total</span><span id="cart-total" class="font-orbitron text-cyan-400">$0</span></div>
+                <button onclick="checkoutCart()" class="w-full btn-cosmic text-black font-bold py-3.5 rounded-xl">Complete Order &amp; Get Tracking ID</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeProductModal()" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative z-10 border border-cyan-400/30">
+            <button onclick="closeProductModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeProfileModal()" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 relative z-10 border border-white/15 space-y-5">
+            <div class="flex items-center justify-between"><h3 class="font-orbitron font-bold text-lg">Fimo ID Profile</h3><button onclick="closeProfileModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
+            <p class="text-xs text-gray-400">Save your details locally so checkout and project tickets auto-fill automatically.</p>
+            <div class="space-y-4">
+                <input type="text" id="prof-name" placeholder="Your Full Name" class="w-full bg-black/70 border border-white/15 rounded-xl px-4 py-3 text-sm text-white">
+                <input type="email" id="prof-email" placeholder="Your Email Address" class="w-full bg-black/70 border border-white/15 rounded-xl px-4 py-3 text-sm text-white">
+                <button onclick="saveProfile()" class="w-full btn-cosmic text-black font-bold py-3 rounded-xl text-sm">Save Fimo ID</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-40">
+        <div id="ai-chat-box" class="hidden mb-3 w-80 sm:w-96 glass-panel rounded-2xl overflow-hidden border border-cyan-400/40 shadow-2xl">
+            <div class="bg-gradient-to-r from-cyan-500/20 to-purple-600/20 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span><span class="font-orbitron text-xs font-bold">FIMO AI CONCIERGE</span></div>
+                <button onclick="toggleAIChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            <div id="ai-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-white/5 text-gray-200">Hello! Ask me about Fimo washing machines, tunnel boring trains, smartphones, digital flyers, AI videos, or tech tutorials.</div>
+            </div>
+            <form onsubmit="sendAIMessage(event)" class="p-3 border-t border-white/10 flex gap-2 bg-black/60">
+                <input type="text" id="ai-input" placeholder="Ask Fimo AI..." class="flex-1 bg-transparent text-xs text-white focus:outline-none">
+                <button type="submit" class="text-cyan-400 hover:text-cyan-300 px-2"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+        
+                <button onclick="toggleAIChat()" class="w-14 h-14 rounded-full btn-cosmic text-black flex items-center justify-center text-xl shadow-lg ml-auto"><i class="fa-solid fa-robot"></i></button>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-6 z-50 hidden glass-panel border-cyan-400/50 px-5 py-3.5 rounded-xl text-sm font-medium text-white shadow-xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-cyan-400"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let width, height, stars = [], shootingStars = [], mouseX = 0, mouseY = 0;
+        function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; initStars(); }
+        function initStars() {
+            stars = [];
+            const count = Math.min(280, Math.floor((width * height) / 5000));
+            for (let i = 0; i < count; i++) {
+                stars.push({ x: Math.random() * width, y: Math.random() * height, radius: Math.random() * 1.7 + 0.3, alpha: Math.random(), delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1), depth: Math.random() * 0.6 + 0.1, tint: Math.random() > 0.82 ? '#00f0ff' : (Math.random() > 0.9 ? '#c084fc' : '#ffffff') });
+            }
+        }
+        function spawnShootingStar() {
+            if (Math.random() < 0.012 && shootingStars.length < 2) {
+                shootingStars.push({ x: Math.random() * width * 0.8, y: Math.random() * height * 0.4, len: Math.random() * 90 + 50, speed: Math.random() * 10 + 8, alpha: 1 });
+            }
+        }
+        function animateStars() {
+            ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, width, height);
+            stars.forEach(star => {
+                star.alpha += star.delta;
+                if (star.alpha <= 0.15 || star.alpha >= 1) star.delta *= -1;
+                const offsetX = (mouseX - width / 2) * star.depth * 0.02, offsetY = (mouseY - height / 2) * star.depth * 0.02;
+                                ctx.beginPath(); ctx.arc(star.x + offsetX, star.y + offsetY, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = star.tint; ctx.globalAlpha = Math.max(0.1, Math.min(1, star.alpha)); ctx.fill();
+            });
+            spawnShootingStar();
+            shootingStars.forEach((s, index) => {
+                ctx.save(); ctx.globalAlpha = s.alpha;
+                const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.len, s.y - s.len * 0.5);
+                grad.addColorStop(0, '#00f0ff'); grad.addColorStop(1, 'transparent');
+                ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.len, s.y - s.len * 0.5); ctx.stroke(); ctx.restore();
+                s.x += s.speed; s.y += s.speed * 0.5; s.alpha -= 0.02;
+                if (s.alpha <= 0) shootingStars.splice(index, 1);
+            });
+            ctx.globalAlpha = 1; requestAnimationFrame(animateStars);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+        resizeCanvas(); animateStars();
+
+        const catalogData = [
+            { id: 'washer-pro', category: 'appliances', badge: 'Smart Appliances', title: 'Fimo HydroCore AI Washing Machine', price: 680, image: 'https://electromart.com.ng/wp-content/uploads/2025/04/LG-10.5KG-FRONT-LOAD-INVERTER-DIRECT-DRIVE-WASHING-MACHINE-TRUE-STEAM-4V3RYP6JE-F-SILVER_1-1.jpg', fallback: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80', summary: '12kg Direct-Drive Inverter front-load washer with AI fabric sensing, steam sterilization, and smartphone app control.', specs: ['12kg Carbon-Black Drum', 'AI Auto-Detergent Dosing', 'Ultra-Quiet Direct Drive Motor', 'Wi-Fi & Voice Control'] },
+            { id: 'transit-consult', category: 'transit', badge: 'Transportation Tech', title: 'Subterranean Boring & Hyper-Train Systems', price: 2500, image: 'https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/canvas/2023/01/19/bfffe81b-c72d-4563-a404-10f46f127e40_f9c1f904.jpg?itok=mrSWTKJF&v=1674104590', fallback: 'https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80', summary: 'Next-generation Tunnel Boring Machines (TBMs) paired with ultra-fast magnetic levitation transit trains.', specs: ['Laser-Guided Subterranean Boring', '1,200 km/h Vacuum MagLev Transit', 'Zero-Emission Magnetic Propulsion', 'Municipal & Enterprise Deployment'] },
+            { id: 'nova-x1', category: 'phones', badge: 'Smartphones', title: 'Fimo Nova X1 5G Flagship', price: 540, image: 'https://idfinestores.com.ng/wp-content/uploads/2026/09/Samsung-Galaxy-A17-BLACK-700x700.jpg', fallback: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80', summary: 'Obsidian titanium smartphone engineered with a 144Hz AMOLED starlight display, 108MP night optics, and 120W hyper-charge.', specs: ['6.8" 144Hz LTPO OLED Display', '512GB Storage / 16GB RAM', '108MP Pro Triple Camera', '5500mAh All-Day Battery'] },
+            { id: 'digital-flyers', category: 'creative', badge: 'Digital Design', title: 'Pro Digital Flyers & Motion Posters', price: 45, image: 'https://template.canva.com/EAGxHVTTZ7k/3/0/1131w-Ev2SkOIQ57k.jpg', fallback: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80', summary: 'High-converting 3D product flyers, event posters, and animated social media graphics tailored for brands.', specs: ['24-Hour Express Delivery', 'Print + Social Media Formats', 'Custom 3D & Neon Typography', 'Unlimited Brand Revisions'] },
+            { id: 'ai-videos', category: 'creative', badge: 'AI Media Studio', title: '4K AI Commercial & Spokesperson Video', price: 150, image: 'https://images.stockcake.com/public/4/9/7/497b14a9-c219-4c84-a2b6-a53815272405_large/neon-editing-suite-stockcake.jpg', fallback: 'https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=80', summary: 'Hyper-realistic AI video commercials, lifelike digital avatars, voiceovers, and cinematic product trailers.', specs: ['4K 60fps Cinematic Render', 'AI Voice Cloning & Multilingual', 'Custom Script & Storyboard', 'Commercial Ad Rights Included'] },
+            { id: 'tech-tutorials', category: 'tutorials', badge: 'Fimo Academy', title: 'Complete Tech, AI & Design Bootcamp', price: 60, image: 'http://us.ktcplay.com/cdn/shop/articles/6a03bee2b6245ba3e5ca71ea.jpg?v=1778753340&width=2048', fallback: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80', summary: 'Step-by-step video tutorials covering AI video creation, graphic flyer design, web development, and smart hardware.', specs: ['45+ HD Practical Lessons', 'Downloadable Project Templates', 'Fimo Tech Verified Certificate', 'Lifetime Mentorship Community'] }
+        ];
+
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            const items = filter === 'all' ? catalogData : catalogData.filter(item => item.category === filter);
+            grid.innerHTML = items.map(item => `
+                <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-black">
+                            <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0c16] via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[11px] font-semibold text-cyan-400 border border-cyan-400/30">${item.badge}</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-orbitron font-bold text-lg text-white leading-snug">${item.title}</h3>
+                            <p class="text-gray-400 text-sm mt-2.5 leading-relaxed">${item.summary}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5">
+                        <div><span class="text-xs text-gray-500 block">Starting at</span><span class="font-orbitron font-bold text-xl text-cyan-400">$${item.price.toLocaleString()}</span></div>
+                        <div class="flex gap-2">
+                            <button onclick="openProductModal('${item.id}')" class="px-3.5 py-2.5 rounded-xl border border-white/15 hover:border-cyan-400/50 text-xs font-semibold text-gray-200 transition">Details</button>
+                            <button onclick="addToCart('${item.id}')" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black text-xs font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-plus"></i> Add</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCatalog(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-cyan-400', 'text-black'); b.classList.add('glass-panel', 'text-gray-300'); });
+            btn.classList.remove('glass-panel', 'text-gray-300'); btn.classList.add('bg-cyan-400', 'text-black');
+            renderCatalog(category);
+        }
+
+        let cart = JSON.parse(localStorage.getItem('fimo_cart') || '[]');
+        let tickets = JSON.parse(localStorage.getItem('fimo_tickets') || 'null') || [
+            { id: 'FT-8842', item: 'Fimo HydroCore AI Washing Machine', status: 'In Transit — Regional Hub', progress: 75, date: '2026-12-01' },
+            { id: 'FT-9015', item: '4K AI Commercial Video + 3 Digital Flyers', status: 'Rendering Final 4K Master', progress: 90, date: '2026-12-02' }
+        ];
+
+        function saveState() { localStorage.setItem('fimo_cart', JSON.stringify(cart)); localStorage.setItem('fimo_tickets', JSON.stringify(tickets)); updateCartUI(); renderTickets(); }
+        function addToCart(productId) {
+            const product = catalogData.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(c => c.id === productId);
+            if (existing) existing.qty += 1; else cart.push({ id: product.id, title: product.title, price: product.price, qty: 1 });
+            saveState(); showToast(`Added "${product.title}" to cart`);
+        }
+        function removeFromCart(index) { cart.splice(index, 1); saveState(); }
+        function updateCartUI() {
+            document.getElementById('cart-badge').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) { container.innerHTML = `<div class="text-center text-gray-500 py-12 text-sm">Your Fimo Tech cart is currently empty.</div>`; document.getElementById('cart-total').textContent = '$0'; return; }
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => { total += item.price * item.qty; return `<div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3"><div><div class="font-semibold text-sm text-white">${item.title}</div><div class="text-xs text-cyan-400 mt-1">$${item.price.toLocaleString()} &times; ${item.qty}</div></div><button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-red-400 p-2"><i class="fa-solid fa-trash-can"></i></button></div>`; }).join('');
+            document.getElementById('cart-total').textContent = `$${total.toLocaleString()}`;
+        }
+        function checkoutCart() {
+            if (cart.length === 0) { showToast('Add an item or service first!'); return; }
+            const ticketId = 'FT-' + Math.floor(1000 + Math.random() * 9000);
+            tickets.unshift({ id: ticketId, item: cart.map(c => `${c.title} (x${c.qty})`).join(', '), status: 'Confirmed — Assigned to Fimo Dispatch', progress: 35, date: new Date().toISOString().split('T')[0] });
+            cart = []; saveState(); toggleCart(); showToast(`Order placed! Tracking Ticket: ${ticketId}`);
+            document.getElementById('order-tracker').scrollIntoView({ behavior: 'smooth' });
+        }
+        function renderTickets(filterId = '') {
+            const container = document.getElementById('tracker-results');
+            const list = filterId ? tickets.filter(t => t.id.toLowerCase().includes(filterId.toLowerCase())) : tickets.slice(0, 4);
+            if (list.length === 0) { container.innerHTML = `<div class="p-4 rounded-xl bg-white/5 text-sm text-gray-400">No ticket found matching "${filterId}".</div>`; return; }
+            container.innerHTML = list.map(t => `<div class="p-5 rounded-2xl bg-black/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div class="space-y-1"><div class="flex items-center gap-3"><span class="font-orbitron text-xs font-bold px-2.5 py-1 rounded bg-cyan-400/15 text-cyan-400 border border-cyan-400/30">${t.id}</span><span class="text-xs text-gray-500">${t.date}</span></div><div class="font-semibold text-white text-sm pt-1">${t.item}</div><div class="text-xs text-purple-300"><i class="fa-solid fa-satellite-dish mr-1.5"></i>${t.status}</div></div><div class="w-full sm:w-48"><div class="flex justify-between text-[11px] text-gray-400 mb-1"><span>Completion</span><span>${t.progress}%</span></div><div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500" style="width: ${t.progress}%"></div></div></div></div>`).join('');
+        }
+        function lookupTicket() { renderTickets(document.getElementById('track-input').value.trim()); }
+        function submitInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim(), division = document.getElementById('inq-division').value, ticketId = 'FT-' + Math.floor(1000 + Math.random() * 9000);
+            tickets.unshift({ id: ticketId, item: `${division} — Client: ${name}`, status: 'Received — Engineering & Creative Review', progress: 25, date: new Date().toISOString().split('T')[0] });
+            saveState(); e.target.reset(); showToast(`Request logged! Ticket ID: ${ticketId}`);
+        }
+        function updateTransitSim(speed) {
+            document.getElementById('speed-display').textContent = `${speed} km/h`;
+            document.getElementById('travel-time-display').textContent = `${Math.round((500 / speed) * 60)} mins`;
+            document.getElementById('boring-rate-display').textContent = `${Math.round(40 + (speed / 1200) * 45)} m/day`;
+        }
+        function openProductModal(id) {
+            const item = catalogData.find(p => p.id === id) || catalogData[1];
+            document.getElementById('modal-content').innerHTML = `<div class="grid sm:grid-cols-2 gap-6 items-center"><img src="${item.image}" onerror="this.src='${item.fallback}'" class="w-full h-60 object-cover rounded-2xl border border-white/10"><div class="space-y-4"><span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">${item.badge}</span><h3 class="font-orbitron text-2xl font-bold">${item.title}</h3><p class="text-sm text-gray-300 leading-relaxed">${item.summary}</p><ul class="space-y-1.5 text-xs text-gray-400">${item.specs.map(s => `<li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>${s}</li>`).join('')}</ul><div class="pt-2 flex items-center justify-between"><span class="font-orbitron text-2xl font-bold text-cyan-400">$${item.price.toLocaleString()}</span><button onclick="addToCart('${item.id}'); closeProductModal();" class="btn-cosmic text-black font-bold px-5 py-2.5 rounded-xl text-sm">Add To Cart</button></div></div></div>`;
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function openProfileModal() { document.getElementById('profile-modal').classList.remove('hidden'); }
+        function closeProfileModal() { document.getElementById('profile-modal').classList.add('hidden'); }
+        function toggleAIChat() { document.getElementById('ai-chat-box').classList.toggle('hidden'); }
+        function saveProfile() {
+            const name = document.getElementById('prof-name').value, email = document.getElementById('prof-email').value;
+            localStorage.setItem('fimo_profile', JSON.stringify({ name, email }));
+            if (name) document.getElementById('inq-name').value = name;
+            if (email) document.getElementById('inq-contact').value = email;
+            closeProfileModal(); showToast('Fimo ID profile saved!');
+        }
+        function sendAIMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-input'), text = input.value.trim();
+            if (!text) return;
+            const box = document.getElementById('ai-messages');
+            box.innerHTML += `<div class="p-3 rounded-xl bg-cyan-400/20 text-cyan-100 ml-6">${text}</div>`;
+            input.value = '';
+            let reply = "Fimo Tech Limited offers smart washing machines, tunnel boring & high-speed maglev trains, Nova X1 phones, digital flyers, AI videos, and tech tutorials.";
+            const q = text.toLowerCase();
+            if (q.includes('wash') || q.includes('appliance')) reply = "Our Fimo HydroCore AI Washing Machine ($680) features a 12kg direct-drive inverter drum, steam sterilization, and smart app control.";
+            else if (q.includes('train') || q.includes('boring') || q.includes('tunnel')) reply = "Fimo Tech builds laser-assisted Tunnel Boring Machines (TBMs) for low-friction vacuum tunnels, powering MagLev trains up to 1,200 km/h!";
+            else if (q.includes('phone')) reply = "The Fimo Nova X1 5G ($540) includes a 144Hz AMOLED screen, 512GB storage, and a 108MP triple-lens night camera.";
+            else if (q.includes('flyer') || q.includes('video') || q.includes('ai')) reply = "Our Creative AI Studio delivers custom 3D Digital Flyers ($45) in 24 hours and 4K AI Video Commercials ($150).";
+            else if (q.includes('tutorial') || q.includes('learn')) reply = "Enroll in the Fimo Academy Bootcamp ($60) for 45+ HD tutorials on AI video, flyer design, and modern tech.";
+            setTimeout(() => { box.innerHTML += `<div class="p-3 rounded-xl bg-white/5 text-gray-200 mr-6">${reply}</div>`; box.scrollTop = box.scrollHeight; }, 350);
+        }
+        function showToast(msg) { const toast = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; toast.classList.remove('hidden'); setTimeout(() => toast.classList.add('hidden'), 3500); }
+        const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.counter').forEach(counter => {
+            const target = +counter.getAttribute('data-target'); let current = 0; const step = Math.max(1, Math.ceil(target / 45));
+            const timer = setInterval(() => { current += step; if (current >= target) { counter.textContent = target.toLocaleString(); clearInterval(timer); } else { counter.textContent = current.toLocaleString(); } }, 30);
+        });
+        renderCatalog(); updateCartUI(); renderTickets();
+        const savedProf = JSON.parse(localStorage.getItem('fimo_profile') || 'null');
+        if (savedProf) {
+            if (savedProf.name) { document.getElementById('prof-name').value = savedProf.name; document.getElementById('inq-name').value = savedProf.name; }
+            if (savedProf.email) { document.getElementById('prof-email').value = savedProf.email; document.getElementById('inq-contact').value = savedProf.email; }
+        }
+    </script>
+</body>
+</html>
+
+
+
